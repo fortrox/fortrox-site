@@ -168,3 +168,4 @@ thead th:first-child{text-align:left}thead th:last-child{text-align:left;color:v
 .texte h2{margin:30px 0 8px}
 #cherche{margin-bottom:6px}
 .speciale p+p{margin-top:10px}
+.stats thead th:last-child{text-align:right;color:inherit;font-size:inherit;text-transform:none}
