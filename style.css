@@ -169,3 +169,12 @@ thead th:first-child{text-align:left}thead th:last-child{text-align:left;color:v
 #cherche{margin-bottom:6px}
 .speciale p+p{margin-top:10px}
 .stats thead th:last-child{text-align:right;color:inherit;font-size:inherit;text-transform:none}
+
+/* Nouveautés */
+.partie img.large{width:100%;height:auto;max-width:640px;border-radius:12px;display:block;margin:0 0 12px}
+.partie ul{padding-left:20px}
+.partie li{margin-bottom:6px}
+.mystere{font-style:italic;color:#ffb36b}
+.pirate-banniere{position:relative;max-width:640px;margin:0 0 12px;container-type:inline-size}
+.pirate-banniere img.large{margin:0}
+.pirate-banniere span{position:absolute;left:12%;right:12%;top:47%;height:31%;display:flex;align-items:center;justify-content:center;font-size:5.4cqw;font-weight:900;text-transform:uppercase;white-space:nowrap;color:#ffe9b0;text-shadow:0 0 14px rgba(255,120,40,.85),0 2px 4px #000}
