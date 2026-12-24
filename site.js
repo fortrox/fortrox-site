@@ -1,4 +1,4 @@
-// Petit script du site : choix de langue retenu, vidéo chargée au clic, galerie agrandie, recherche et tri du wiki. Aucun cookie, aucune mesure d'audience.
+// Petit script du site : choix de langue retenu, galerie agrandie, recherche et tri du wiki. Aucun cookie, aucune mesure d'audience.
 (function () {
   'use strict';
   var tous = function (s, d) { return Array.prototype.slice.call((d || document).querySelectorAll(s)); };
@@ -7,13 +7,13 @@
     a.addEventListener('click', function () { try { localStorage.setItem('fortrox-langue', a.dataset.langue); } catch (e) {} });
   });
 
-  tous('[data-youtube]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var f = document.createElement('iframe'), d = document.createElement('div');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.dataset.youtube) + '?autoplay=1';
-      f.allow = 'autoplay; encrypted-media; fullscreen'; f.title = 'FORTROX';
-      d.className = 'video'; d.appendChild(f); b.replaceWith(d);
-    });
+  // Gros bouton de lecture sur l'image d'attente (sans script, les commandes de la vidéo restent).
+  tous('video[data-lire]').forEach(function (v) {
+    var boite = document.createElement('div'), b = document.createElement('button');
+    boite.className = 'lecteur'; b.type = 'button'; b.className = 'lire'; b.setAttribute('aria-label', v.dataset.lire);
+    v.parentNode.insertBefore(boite, v); boite.appendChild(v); boite.appendChild(b);
+    b.addEventListener('click', function () { v.play(); v.focus(); });
+    v.addEventListener('play', function () { b.hidden = true; });
   });
 
   var loupe = document.getElementById('loupe');
